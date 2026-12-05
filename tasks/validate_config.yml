@@ -30,6 +30,12 @@
     - docmost_redis_hostname
     - docmost_environment_variable_app_secret
 
+- name: Fail if Docmost architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ docmost_architecture }}`) which is not currently supported.
+  when: "docmost_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if Docmost storage drver option is invalid
   ansible.builtin.fail:
     msg: >-
