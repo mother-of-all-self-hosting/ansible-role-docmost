@@ -16,6 +16,8 @@
     - { "old": "docmost_redis_host", "new": "docmost_redis_hostname" }
     - { "old": "docmost_http_header_content_permission_policy", "new": "docmost_http_header_permissions_policy" }
     - { "old": "docmost_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "docmost_http_header_xss_protection", "new": "<removed> (deprecated; use docmost_http_header_content_security_policy instead)" }
+    - { "old": "docmost_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Docmost settings not defined
   ansible.builtin.fail:
